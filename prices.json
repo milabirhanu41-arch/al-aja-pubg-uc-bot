@@ -1,1 +1,61 @@
-
+{
+  "PUBG MOBILE UC Vouchers": {
+    "60 UC Voucher": 200.0,
+    "325 UC Voucher": 900.0,
+    "660 UC Voucher": 1800.0,
+    "1800 UC Voucher": 4450.0,
+    "3850 UC Voucher": 9000.0,
+    "8100 UC Voucher": 18000.0
+  },
+  "PUBG MOBILE (QR LOGIN)": {
+    "1800 UC": 4400.0,
+    "3850 UC": 8000.0,
+    "8100 UC": 16000.0
+  },
+  "FREE FIRE Voucher": {
+    "1 USD Diamond (100+10)": 250.0,
+    "2 USD Diamond (210+21)": 450.0,
+    "5 USD Diamond (530+53)": 950.0,
+    "10 USD Diamond (1080+108)": 1850.0,
+    "20 USD Diamond (2200+220)": 3650.0
+  },
+  "Call of Duty": {
+    "420 CP": 1000.0,
+    "880 CP": 2000.0,
+    "2400 CP": 5000.0,
+    "5000 CP": 10000.0,
+    "10800 CP": 20000.0
+  },
+  "BLOOD STRIKE": {
+    "50+1 GOLD": 130.0,
+    "100+5 GOLD": 200.0,
+    "300+20 GOLD": 500.0,
+    "500+40 GOLD": 800.0,
+    "1000+100 GOLD": 1800.0,
+    "2000+260 GOLD": 3500.0,
+    "5000+800 GOLD": 8000.0
+  },
+  "Strike Pass / LEVEL UP PASS": {
+    "Level Up Pass": 500.0,
+    "Strike Pass Elite": 700.0,
+    "Strike Pass Premium": 1500.0
+  },
+  "Clash of Clans": {
+    "80 GEMS": 200.0,
+    "GOLD PASS 1 MONTH": 1300.0
+  },
+  "TikTok Coins": {
+    "100 Coins": 300.0,
+    "200 Coins": 500.0,
+    "250 Coins": 620.0,
+    "300 Coins": 750.0,
+    "500 Coins": 1200.0,
+    "800 Coins": 1800.0,
+    "1000 Coins": 2250.0,
+    "1500 Coins": 3400.0,
+    "2000 Coins": 4500.0,
+    "2500 Coins": 5700.0,
+    "3000 Coins": 6900.0,
+    "4000 Coins": 8950.0
+  }
+}
