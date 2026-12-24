@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ethio Gamer Top Up</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --emerald: #0f9d76;
+      --emerald-soft: #e6f6f1;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --nav-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      padding-bottom: 104px;
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--bg);
+    }
+
+    /* Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .brand-title {
+      font-family: "Anton", sans-serif;
+      letter-spacing: 0.03em;
+      font-size: 16px;
+      line-height: 1;
+      color: #0b1324;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .wallet-pill {
+      border: 1px solid #cceee3;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Tabs */
+    .tabs-wrap {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 14px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      border: none;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    .container {
+      padding: 16px 14px;
+    }
+
+    .section-heading {
+      font-family: "Anton", sans-serif;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      margin: 4px 0 14px;
+      color: #0b1324;
+    }
+
+    /* 2-Column Game Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .game-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .game-card:active {
+      transform: scale(0.98);
+    }
+
+    .game-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 15px;
+      object-fit: cover;
+      display: block;
+      background: #e2e8f0;
+    }
+
+    .game-name {
+      font-family: "Anton", sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.02em;
+      margin: 10px 4px 2px;
+      color: #0f172a;
+    }
+
+    .game-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 0 4px 4px;
+      text-transform: uppercase;
+    }
+
+    /* Cards for Stars / Manual / Wallet / Orders / Account */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 12px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0 0 6px;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0 0 14px;
+    }
+
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .pkg-item {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .pkg-item.selected {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .pkg-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .pkg-label {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .pkg-price {
+      font-size: 12px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin: 10px 0 6px;
+    }
+
+    .input {
+      width: 100%;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    .input:focus {
+      border-color: var(--emerald);
+    }
+
+    .pay-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .pay-card {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .pay-card.active {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .pay-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      object-fit: contain;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 2px;
+    }
+
+    .primary-btn {
+      width: 100%;
+      margin-top: 14px;
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .order-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+    }
+
+    .order-row:last-child {
+      border-bottom: none;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 18px 16px 28px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .close-btn {
+      border: none;
+      background: #f1f5f9;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    /* Floating Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 452px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--nav-shadow);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 16px;
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      z-index: 60;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🎮</div>
+        <div class="brand-title">ETHIO GAMER TOP UP</div>
+      </div>
+      <div class="header-actions">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="wallet-pill" id="walletPill" onclick="switchNav('wallet')">0 ETB</button>
+      </div>
+    </header>
+
+    <!-- Category Tabs -->
+    <div class="tabs-wrap" id="tabsWrap">
+      <button class="tab-btn active" data-tab="topup" onclick="setTab('topup')">TOP UP</button>
+      <button class="tab-btn" data-tab="stars" onclick="setTab('stars')">TELEGRAM PREMIUM & STARS</button>
+      <button class="tab-btn" data-tab="manual" onclick="setTab('manual')">MANUAL TOP UP</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" id="mainView"></main>
+  </div>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3 id="modalTitle" style="margin:0;font-family:'Anton',sans-serif;font-size:22px;">PUBG MOBILE</h3>
+        <button class="close-btn" onclick="closeModal()">×</button>
+      </div>
+      <div id="modalPackages" class="pkg-grid"></div>
+
+      <label class="field-label" id="playerIdLabel">Player ID / Username</label>
+      <input class="input" id="playerIdInput" placeholder="e.g. 5123456789" />
+
+      <label class="field-label">Payment Method</label>
+      <div class="pay-row">
+        <div class="pay-card active" data-pay="Telebirr" onclick="selectPayment(this)">
+          <img class="pay-logo" src="c20328f3256d20e28b13dc2429e53d23.jpg" alt="Telebirr" />
+          <span>Telebirr</span>
+        </div>
+        <div class="pay-card" data-pay="CBE Birr" onclick="selectPayment(this)">
+          <img class="pay-logo" src="c34c9dbe2c4399ae7b16e460bde00818.jpg" alt="CBE" />
+          <span>CBE Birr</span>
+        </div>
+      </div>
+
+      <button class="primary-btn" id="submitOrderBtn" onclick="submitOrder()">Buy Now</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Floating Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-nav="home" onclick="switchNav('home')">
+      <span>🏠</span><span>HOME</span>
+    </button>
+    <button class="nav-btn" data-nav="orders" onclick="switchNav('orders')">
+      <span>🧾</span><span>ORDERS</span>
+    </button>
+    <button class="nav-btn" data-nav="wallet" onclick="switchNav('wallet')">
+      <span>👛</span><span>WALLET</span>
+    </button>
+    <button class="nav-btn" data-nav="account" onclick="switchNav('account')">
+      <span>👤</span><span>ACCOUNT</span>
+    </button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const GAMES = [
+      {
+        id: "pubg",
+        name: "PUBG MOBILE",
+        packagesCount: "7 PACKAGES",
+        img: "d700358872ea04fd5639226cd072d148.jpg",
+        pkgImg: "b0f92b68b7b143701d69c4a64fc31088.jpg",
+        placeholder: "Enter PUBG Player ID (e.g. 5182930192)",
+        packages: [
+          { label: "60 UC", price: 180 },
+          { label: "325 UC", price: 890 },
+          { label: "660 UC", price: 1750 },
+          { label: "1800 UC", price: 4550 },
+          { label: "3850 UC", price: 9200 },
+          { label: "8100 UC", price: 18500 },
+          { label: "Royale Pass", price: 1250 }
+        ]
+      },
+      {
+        id: "freefire",
+        name: "FREE FIRE",
+        packagesCount: "VIEW DETAILS",
+        img: "35bb5af231507e04fa472687d360b560.jpg",
+        pkgImg: "35bb5af231507e04fa472687d360b560.jpg",
+        placeholder: "Enter Free Fire UID",
+        packages: [
+          { label: "110 Diamonds", price: 210 },
+          { label: "341 Diamonds", price: 620 },
+          { label: "572 Diamonds", price: 1020 },
+          { label: "Weekly Pass", price: 390 }
+        ]
+      },
+      {
+        id: "efootball",
+        name: "eFOOTBALL",
+        packagesCount: "6 PACKAGES",
+        img: "53c5d7631577eaadcab198065a3327e6.jpg",
+        pkgImg: "53c5d7631577eaadcab198065a3327e6.jpg",
+        placeholder: "Enter Konami ID / Email",
+        packages: [
+          { label: "130 Coins", price: 240 },
+          { label: "300 Coins", price: 540 },
+          { label: "1040 Coins", price: 1780 },
+          { label: "2130 Coins", price: 3500 }
+        ]
+      },
+      {
+        id: "tiktok",
+        name: "TIKTOK COINS",
+        packagesCount: "6 PACKAGES",
+        img: "5d63c857404bab94c94a3f5b719628f2.jpg",
+        pkgImg: "5d63c857404bab94c94a3f5b719628f2.jpg",
+        placeholder: "Enter TikTok @username",
+        packages: [
+          { label: "70 Coins", price: 195 },
+          { label: "350 Coins", price: 960 },
+          { label: "700 Coins", price: 1910 },
+          { label: "1400 Coins", price: 3800 }
+        ]
+      },
+      {
+        id: "mlbb",
+        name: "MOBILE LEGENDS",
+        packagesCount: "5 PACKAGES",
+        img: "5ba3d73b381296e3b90bb963ad309798.jpg",
+        pkgImg: "5ba3d73b381296e3b90bb963ad309798.jpg",
+        placeholder: "Enter User ID (Zone ID)",
+        packages: [
+          { label: "86 Diamonds", price: 310 },
+          { label: "172 Diamonds", price: 610 },
+          { label: "257 Diamonds", price: 900 },
+          { label: "Twilight Pass", price: 1950 }
+        ]
+      },
+      {
+        id: "codm",
+        name: "CALL OF DUTY",
+        packagesCount: "5 PACKAGES",
+        img: "1be7801dfa5923d71cd1a15ce2684999.jpg",
+        pkgImg: "1be7801dfa5923d71cd1a15ce2684999.jpg",
+        placeholder: "Enter CODM Player ID",
+        packages: [
+          { label: "80 CP", price: 220 },
+          { label: "420 CP", price: 1050 },
+          { label: "880 CP", price: 2100 },
+          { label: "2400 CP", price: 5400 }
+        ]
+      }
+    ];
+
+    const state = {
+      lang: "EN",
+      nav: "home",
+      tab: "topup",
+      balance: 0,
+      payment: "Telebirr",
+      activeGame: null,
+      selectedPkgIndex: 0,
+      orders: [
+        { id: "ORD-1042", item: "PUBG MOBILE • 60 UC", amount: 180, status: "Completed" }
+      ]
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2200);
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "EN" ? "አማ" : "EN";
+      document.getElementById("langBtn").textContent = state.lang;
+      render();
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tab);
+      });
+      render();
+    }
+
+    function switchNav(nav) {
+      state.nav = nav;
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === nav);
+      });
+      render();
+    }
+
+    function render() {
+      document.getElementById("walletPill").textContent = `${state.balance} ETB`;
+      const main = document.getElementById("mainView");
+
+      if (state.nav === "home") {
+        if (state.tab === "topup") {
+          main.innerHTML = `
+            <h2 class="section-heading">${state.lang === "EN" ? "TOP UP" : "ቶፕ አፕ"}</h2>
+            <div class="grid-2">
+              ${GAMES.map(g => `
+                <button class="game-card" onclick="openGameModal('${g.id}')">
+                  <img class="game-thumb" src="${g.img}" alt="${g.name}" />
+                  <div class="game-name">${g.name}</div>
+                  <div class="game-sub">${g.packagesCount}</div>
+                </button>
+              `).join("")}
+            </div>
+          `;
+        } else if (state.tab === "stars") {
+          main.innerHTML = `
+            <h2 class="section-heading">TELEGRAM PREMIUM & STARS</h2>
+            <div class="panel">
+              <div class="panel-title">Telegram Stars & Premium</div>
+              <div class="panel-sub">Instant delivery to your Telegram @username.</div>
+              <div class="pkg-grid">
+                <div class="pkg-item selected" onclick="quickOrder('Telegram Stars', '100 Stars', 420)">
+                  <div><div class="pkg-label">100 Stars</div><div class="pkg-price">420 ETB</div></div>
+                </div>
+                <div class="pkg-item" onclick="quickOrder('Telegram Stars', '500 Stars', 2050)">
+                  <div><div class="pkg-label">500 Stars</div><div class="pkg-price">2050 ETB</div></div>
+                </div>
+                <div class="pkg-item" onclick="quickOrder('Telegram Premium', '3 Months', 2950)">
+                  <div><div class="pkg-label">3 Months</div><div class="pkg-price">2950 ETB</div></div>
+                </div>
+                <div class="pkg-item" onclick="quickOrder('Telegram Premium', '12 Months', 9900)">
+                  <div><div class="pkg-label">12 Months</div><div class="pkg-price">9900 ETB</div></div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          main.innerHTML = `
+            <h2 class="section-heading">MANUAL TOP UP</h2>
+            <div class="panel">
+              <div class="panel-title">Submit Payment Receipt</div>
+              <div class="panel-sub">Pay via Telebirr or CBE Birr and enter your transaction reference.</div>
+              <label class="field-label">Game / Service</label>
+              <input class="input" id="manualGame" placeholder="e.g. PUBG Mobile 660 UC" />
+              <label class="field-label">Transaction Ref / SMS Code</label>
+              <input class="input" id="manualRef" placeholder="e.g. FT26359XXXX" />
+              <button class="primary-btn" onclick="submitManual()">Submit Receipt</button>
+            </div>
+          `;
+        }
+      } else if (state.nav === "orders") {
+        main.innerHTML = `
+          <h2 class="section-heading">ORDERS</h2>
+          <div class="panel">
+            ${state.orders.map(o => `
+              <div class="order-row">
+                <div>
+                  <div style="font-weight:800;">${o.item}</div>
+                  <div style="color:var(--muted);font-size:12px;">${o.id} • ${o.amount} ETB</div>
+                </div>
+                <span class="badge">${o.status}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (state.nav === "wallet") {
+        main.innerHTML = `
+          <h2 class="section-heading">WALLET</h2>
+          <div class="panel">
+            <div class="panel-sub">Current Balance</div>
+            <div style="font-family:'Anton',sans-serif;font-size:34px;color:var(--emerald);">${state.balance} ETB</div>
+            <label class="field-label">Deposit Amount (ETB)</label>
+            <input class="input" id="depositInput" type="number" value="500" min="50" />
+            <div class="pay-row">
+              <div class="pay-card active" onclick="selectDepositPay(this)">
+                <img class="pay-logo" src="c20328f3256d20e28b13dc2429e53d23.jpg" alt="Telebirr" />
+                <span>Telebirr</span>
+              </div>
+              <div class="pay-card" onclick="selectDepositPay(this)">
+                <img class="pay-logo" src="c34c9dbe2c4399ae7b16e460bde00818.jpg" alt="CBE" />
+                <span>CBE Birr</span>
+              </div>
+            </div>
+            <button class="primary-btn" onclick="depositBalance()">Add Funds</button>
+          </div>
+        `;
+      } else {
+        const user = tg?.initDataUnsafe?.user;
+        main.innerHTML = `
+          <h2 class="section-heading">ACCOUNT</h2>
+          <div class="panel">
+            <div class="panel-title">${user ? `${user.first_name || ""} ${user.last_name || ""}`.trim() : "Gamer Account"}</div>
+            <div class="panel-sub">Telegram ID: ${user?.id || "Guest Preview"}</div>
+            <div class="order-row"><span>Total Orders</span><strong>${state.orders.length}</strong></div>
+            <div class="order-row"><span>Wallet Balance</span><strong>${state.balance} ETB</strong></div>
+          </div>
+        `;
+      }
+    }
+
+    function openGameModal(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
+      if (!game) return;
+      state.activeGame = game;
+      state.selectedPkgIndex = 0;
+
+      document.getElementById("modalTitle").textContent = game.name;
+      document.getElementById("playerIdInput").placeholder = game.placeholder;
+      document.getElementById("playerIdInput").value = "";
+
+      const wrap = document.getElementById("modalPackages");
+      wrap.innerHTML = game.packages.map((p, idx) => `
+        <button class="pkg-item ${idx === 0 ? "selected" : ""}" onclick="selectPkg(${idx})">
+          <img class="pkg-img" src="${game.pkgImg}" alt="${p.label}" />
+          <div>
+            <div class="pkg-label">${p.label}</div>
+            <div class="pkg-price">${p.price} ETB</div>
+          </div>
+        </button>
+      `).join("");
+
+      document.getElementById("orderModal").classList.add("open");
+    }
+
+    function selectPkg(idx) {
+      state.selectedPkgIndex = idx;
+      document.querySelectorAll("#modalPackages .pkg-item").forEach((el, i) => {
+        el.classList.toggle("selected", i === idx);
+      });
+    }
+
+    function selectPayment(el) {
+      state.payment = el.dataset.pay;
+      document.querySelectorAll("#orderModal .pay-card").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function selectDepositPay(el) {
+      document.querySelectorAll("#mainView .pay-card").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function closeModal() {
+      document.getElementById("orderModal").classList.remove("open");
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === "orderModal") closeModal();
+    }
+
+    function submitOrder() {
+      const game = state.activeGame;
+      const pid = document.getElementById("playerIdInput").value.trim();
+      if (!pid) {
+        showToast("Please enter Player ID / Username");
+        return;
+      }
+      const pkg = game.packages[state.selectedPkgIndex];
+      const order = {
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        item: `${game.name} • ${pkg.label}`,
+        amount: pkg.price,
+        status: `Pending (${state.payment})`
+      };
+      state.orders.unshift(order);
+
+      if (tg?.sendData) {
+        tg.sendData(JSON.stringify({ type: "order", game: game.name, pkg: pkg.label, price: pkg.price, playerId: pid, payment: state.payment }));
+      }
+      closeModal();
+      showToast("Order created! Check ORDERS tab.");
+      switchNav("orders");
+    }
+
+    function quickOrder(service, pkg, price) {
+      state.orders.unshift({
+        id: "ORD-" + Math.floor(1000 + Math.random() * 9000),
+        item: `${service} • ${pkg}`,
+        amount: price,
+        status: "Pending"
+      });
+      showToast(`${pkg} order added!`);
+      switchNav("orders");
+    }
+
+    function submitManual() {
+      const game = document.getElementById("manualGame").value.trim();
+      const ref = document.getElementById("manualRef").value.trim();
+      if (!game || !ref) {
+        showToast("Enter game and receipt reference");
+        return;
+      }
+      state.orders.unshift({
+        id: "MAN-" + Math.floor(1000 + Math.random() * 9000),
+        item: `${game} (${ref})`,
+        amount: 0,
+        status: "Under Review"
+      });
+      showToast("Receipt submitted for review");
+      switchNav("orders");
+    }
+
+    function depositBalance() {
+      const amt = Number(document.getElementById("depositInput").value || 0);
+      if (amt <= 0) return;
+      state.balance += amt;
+      render();
+      showToast(`Added ${amt} ETB to wallet`);
+    }
+
+    render();
+  </script>
+</body>
+</html>
